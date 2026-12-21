@@ -1,3 +1,5 @@
+import PopUser from "../PopUser/PopUser";
+
 function Header() {
   return (
     <header className="header">
@@ -20,6 +22,7 @@ function Header() {
             <a href="#user-set-target" className="header__user _hover02">
               Ivan Ivanov
             </a>
+            <PopUser />
           </nav>
         </div>
       </div>
