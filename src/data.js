@@ -1,0 +1,51 @@
+export const cardList = [
+  {
+    id: 1,
+    topic: "Web Design",
+    title: "Подготовить макет главной страницы",
+    date: "30.10.23",
+    status: "Без статуса",
+  },
+  {
+    id: 2,
+    topic: "Research",
+    title: "Изучить материалы по проекту",
+    date: "30.10.23",
+    status: "Без статуса",
+  },
+  {
+    id: 3,
+    topic: "Copywriting",
+    title: "Написать описание продукта",
+    date: "31.10.23",
+    status: "Нужно сделать",
+  },
+  {
+    id: 4,
+    topic: "Web Design",
+    title: "Разработать адаптивную версию",
+    date: "01.11.23",
+    status: "В работе",
+  },
+  {
+    id: 5,
+    topic: "Research",
+    title: "Проверить пользовательские сценарии",
+    date: "02.11.23",
+    status: "В работе",
+  },
+  {
+    id: 6,
+    topic: "Copywriting",
+    title: "Проверить тексты перед публикацией",
+    date: "03.11.23",
+    status: "Тестирование",
+  },
+  {
+    id: 7,
+    topic: "Research",
+    title: "Подготовить результаты исследования",
+    date: "04.11.23",
+    status: "Готово",
+  },
+];

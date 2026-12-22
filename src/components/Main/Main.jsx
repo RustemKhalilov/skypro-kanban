@@ -1,96 +1,39 @@
 import Column from "../Column/Column";
 import Card from "../Card/Card";
 
-function Main() {
+const statuses = [
+  "Без статуса",
+  "Нужно сделать",
+  "В работе",
+  "Тестирование",
+  "Готово",
+];
+
+function Main({ cards, isLoading }) {
   return (
     <main className="main">
       <div className="container">
         <div className="main__block">
-          <div className="main__content">
-            <Column title="Без статуса" className="column">
-              <Card
-                theme="_orange"
-                category="Web Design"
-                title="Название задачи"
-                date="30.10.23"
-              />
-              <Card
-                theme="_green"
-                category="Research"
-                title="Название задачи"
-                date="30.10.23"
-              />
-
-              <Card
-                theme="_orange"
-                category="Web Design"
-                title="Название задачи"
-                date="30.10.23"
-              />
-
-              <Card
-                theme="_purple"
-                category="Copywriting"
-                title="Название задачи"
-                date="30.10.23"
-              />
-
-              <Card
-                theme="_orange"
-                category="Web Design"
-                title="Название задачи"
-                date="30.10.23"
-              />
-            </Column>
-
-            <Column title="Нужно сделать">
-              <Card
-                theme="_green"
-                category="Research"
-                title="Название задачи"
-                date="30.10.23"
-              />
-            </Column>
-
-            <Column title="В работе">
-              <Card
-                theme="_green"
-                category="Research"
-                title="Название задачи"
-                date="30.10.23"
-              />
-
-              <Card
-                theme="_purple"
-                category="Copywriting"
-                title="Название задачи"
-                date="30.10.23"
-              />
-
-              <Card
-                theme="_orange"
-                category="Web Design"
-                title="Название задачи"
-                date="30.10.23"
-              />
-            </Column>
-            <Column title="Тестирование">
-              <Card
-                theme="_green"
-                category="Research"
-                title="Название задачи"
-                date="30.10.23"
-              />
-            </Column>
-            <Column title="Готово">
-              <Card
-                theme="_green"
-                category="Research"
-                title="Название задачи"
-                date="30.10.23"
-              />
-            </Column>
-          </div>
+          {isLoading ? (
+            <p className="loading">Данные загружаются</p>
+          ) : (
+            <div className="main__content">
+              {statuses.map((status) => (
+                <Column key={status} title={status}>
+                  {cards
+                    .filter((card) => card.status === status)
+                    .map((card) => (
+                      <Card
+                        key={card.id}
+                        topic={card.topic}
+                        title={card.title}
+                        date={card.date}
+                      />
+                    ))}
+                </Column>
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </main>
