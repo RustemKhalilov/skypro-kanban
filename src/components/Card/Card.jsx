@@ -1,10 +1,16 @@
-function Card({ theme, category, title, date }) {
+function Card({ topic, title, date }) {
+  const topicClasses = {
+    "Web Design": "_orange",
+    Research: "_green",
+    Copywriting: "_purple",
+  };
+  const theme = topicClasses[topic];
   return (
     <div className="cards__item">
       <div className="cards__card card">
         <div className="card__group">
           <div className={`card__theme ${theme}`}>
-            <p className={theme}>{category}</p>
+            <p className={theme}>{topic}</p>
           </div>
           <a href="#popBrowse" target="_self">
             <div className="card__btn">

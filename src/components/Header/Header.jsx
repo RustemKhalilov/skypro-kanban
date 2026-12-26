@@ -1,6 +1,11 @@
 import PopUser from "../PopUser/PopUser";
+import { useState } from "react";
 
 function Header() {
+  const [isUserOpen, setIsUserOpen] = useState(false);
+  function toggleUser() {
+    setIsUserOpen((previousValue) => !previousValue);
+  }
   return (
     <header className="header">
       <div className="container">
@@ -19,10 +24,14 @@ function Header() {
             <button className="header__btn-main-new _hover01" id="btnMainNew">
               <a href="#popNewCard">Создать новую задачу</a>
             </button>
-            <a href="#user-set-target" className="header__user _hover02">
+            <button
+              type="button"
+              className="header__user _hover02"
+              onClick={toggleUser}
+            >
               Ivan Ivanov
-            </a>
-            <PopUser />
+            </button>
+            {isUserOpen && <PopUser />}
           </nav>
         </div>
       </div>
